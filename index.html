@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Klasik, modern, kilim ve yolluk halı çeşitleri.">
+  <title>Marka Adı | Halı Koleksiyonu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Marka Adı</a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">Menü</button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html" aria-current="page">Ana sayfa</a></li>
+        <li><a href="koleksiyon.html">Koleksiyon</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">Karanlık</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Sade çizgiler, doğru halı</h1>
+      <p>Modern evler için seçilmiş halı koleksiyonu.</p>
+      <a class="button" href="koleksiyon.html">Koleksiyonu gez</a>
+    </section>
+
+    <section class="categories">
+      <h2>Kategoriler</h2>
+      <div class="category-grid">
+        <article class="category-card">
+          <h3>Klasik</h3>
+          <p>Geleneksel desenler, yoğun doku.</p>
+        </article>
+        <article class="category-card">
+          <h3>Modern</h3>
+          <p>Sade, salon için ideal.</p>
+        </article>
+        <article class="category-card">
+          <h3>Kilim</h3>
+          <p>El dokuması geometrik desenler.</p>
+        </article>
+        <article class="category-card">
+          <h3>Yolluk</h3>
+          <p>Koridor ve mutfak için uzun halılar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="featured">
+      <h2>Öne çıkan ürünler</h2>
+      <div id="featured-list" class="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

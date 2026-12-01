@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bize ulaşın: halı sorularınız için iletişim formu.">
+  <title>İletişim | Marka Adı</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Marka Adı</a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">Menü</button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana sayfa</a></li>
+        <li><a href="koleksiyon.html">Koleksiyon</a></li>
+        <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">Karanlık</button>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <h1>İletişim</h1>
+      <p>Bir halı hakkında soru sormak için formu doldurun.</p>
+    </section>
+
+    <div class="contact-layout">
+      <section class="contact-info" aria-label="Dükkân bilgileri">
+        <h2>Dükkân bilgileri</h2>
+        <p>Adres: (buraya adres gelecek)</p>
+        <p>Telefon: (buraya telefon gelecek)</p>
+        <p>Çalışma saatleri: (buraya saatler gelecek)</p>
+      </section>
+
+      <section class="contact-form-wrap" aria-label="İletişim formu">
+        <h2>Bize yazın</h2>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Ad soyad</label>
+            <input type="text" id="name" name="name" required minlength="3" autocomplete="name">
+            <p class="error-message" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <p class="error-message" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Mesajınız</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+            <p class="error-message" id="message-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="button">Gönder</button>
+          <p class="form-success" id="form-success" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
