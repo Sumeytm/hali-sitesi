@@ -1,0 +1,331 @@
+/* ---------- Değişkenler ---------- */
+:root {
+  --bg: #f1f2ee; /* sayfa arka planı */
+  --surface: #ffffff; /* kart ve header zemini */
+  --ink: #1b2236; /* yazı rengi */
+  --muted: #566074; /* soluk yazı */
+  --line: #d5d8d2; /* ince çizgiler */
+  --accent: #1f2f5c; /* ana renk (lacivert) */
+  --accent-ink: #ffffff; /* ana renk üstündeki yazı */
+  --saffron: #e3a62a; /* vurgu rengi (safran sarısı) */
+  --radius: 6px; /* köşe yuvarlaklığı */
+  --speed: 0.2s; /* geçiş hızı */
+  --font-head: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, sans-serif;
+}
+
+/* ---------- Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ve menü ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.menu-toggle,
+.theme-toggle {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: border-color var(--speed);
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--ink);
+}
+
+/* Telefonda menü başta gizli, JS ile .open sınıfı eklenince açılacak */
+.main-nav {
+  display: none;
+  width: 100%;
+  order: 3;
+}
+
+.main-nav.open {
+  display: block;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.6rem 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--speed);
+}
+
+.main-nav a:hover {
+  border-color: var(--saffron);
+}
+
+.main-nav a[aria-current="page"] {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Masaüstü (960px ve üstü) ---------- */
+@media (min-width: 960px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+    order: 0;
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+/* ---------- Bölümler ve başlıklar ---------- */
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+}
+
+section {
+  margin-top: 2.5rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: 3rem;
+  max-width: 40rem;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* ---------- Kilim bandı (hero altı ve footer üstü) ---------- */
+.hero::after,
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 14px;
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(135deg, var(--saffron) 25%, transparent 25%),
+    linear-gradient(225deg, var(--saffron) 25%, transparent 25%),
+    linear-gradient(315deg, var(--saffron) 25%, transparent 25%),
+    linear-gradient(45deg, var(--saffron) 25%, transparent 25%);
+  background-size: 14px 14px;
+  background-position:
+    -7px 0,
+    -7px 0,
+    0 0,
+    0 0;
+}
+
+.hero::after {
+  margin-top: 2.5rem;
+}
+
+/* ---------- Düğme ---------- */
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.4rem;
+  transition: transform var(--speed);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Kategori kartları (Grid) ---------- */
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.category-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--saffron);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.category-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Ürün kartları (JS bunları dolduracak) ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--speed);
+}
+
+.product-card:hover {
+  border-color: var(--accent);
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  flex: 1;
+}
+
+.card-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-desc {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.card-price {
+  margin: auto 0 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* ---------- Alt bilgi ---------- */
+.site-footer {
+  margin-top: 3rem;
+  background: var(--surface);
+  text-align: center;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+  padding: 1.25rem;
+}
+
+/* ---------- Tablet (600px ve üstü) ---------- */
+@media (min-width: 600px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Masaüstü kategori düzeni (960px ve üstü) ---------- */
+@media (min-width: 960px) {
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* ---------- Karanlık mod ---------- */
+[data-theme="dark"] {
+  --bg: #12162a;
+  --surface: #1b2140;
+  --ink: #eceef6;
+  --muted: #a5adc4;
+  --line: #2f3860;
+  --accent: #e3a62a;
+  --accent-ink: #12162a;
+}
+
+body {
+  transition:
+    background var(--speed),
+    color var(--speed);
+}
