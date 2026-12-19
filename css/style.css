@@ -1,17 +1,33 @@
 /* ---------- Değişkenler ---------- */
 :root {
-  --bg: #f1f2ee; /* sayfa arka planı */
-  --surface: #ffffff; /* kart ve header zemini */
-  --ink: #1b2236; /* yazı rengi */
-  --muted: #566074; /* soluk yazı */
-  --line: #d5d8d2; /* ince çizgiler */
-  --accent: #1f2f5c; /* ana renk (lacivert) */
-  --accent-ink: #ffffff; /* ana renk üstündeki yazı */
-  --saffron: #e3a62a; /* vurgu rengi (safran sarısı) */
-  --radius: 6px; /* köşe yuvarlaklığı */
-  --speed: 0.2s; /* geçiş hızı */
-  --font-head: Georgia, "Times New Roman", serif;
-  --font-body: system-ui, sans-serif;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --soft: #f5f5f3;
+  --ink: #161616;
+  --muted: #6a6a6a;
+  --line: #e4e4e1;
+  --accent: #1f3d3a;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --ok: #1d6b45;
+  --radius: 2px;
+  --speed: 0.2s;
+  --wrap: 78rem;
+  --font: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Karanlık mod ---------- */
+[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #181818;
+  --soft: #1f1f1f;
+  --ink: #ececec;
+  --muted: #a0a0a0;
+  --line: #2c2c2c;
+  --accent: #8fc3bb;
+  --accent-ink: #0f1a19;
+  --danger: #ff8a80;
+  --ok: #6fd3a0;
 }
 
 /* ---------- Temel ---------- */
@@ -25,16 +41,29 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font);
   line-height: 1.6;
+  transition:
+    background var(--speed),
+    color var(--speed);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-head);
+  font-family: var(--font);
   font-weight: 400;
   line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 a {
@@ -42,290 +71,823 @@ a {
 }
 
 main {
-  max-width: 68rem;
+  max-width: var(--wrap);
   margin: 0 auto;
-  padding: 0 1.25rem 3rem;
+  padding: 0 1.25rem 4rem;
+}
+
+section {
+  margin-top: 3.5rem;
 }
 
 :focus-visible {
-  outline: 3px solid var(--saffron);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* ---------- Header ve menü ---------- */
+/* ---------- Duyuru şeridi (JS ekler) ---------- */
+.announcement {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Header: telefonda grid (menü, marka, tema) ---------- */
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 1.25rem;
+  padding: 0.8rem 1.25rem;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
-  font-family: var(--font-head);
-  font-size: 1.4rem;
+  grid-column: 2;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
   text-decoration: none;
-  margin-right: auto;
 }
 
-.menu-toggle,
+.menu-toggle {
+  grid-column: 1;
+  justify-self: start;
+  position: relative;
+  z-index: 50;
+  margin-left: -0.6rem;
+  padding: 0.6rem;
+  line-height: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: opacity var(--speed);
+}
+
+.menu-toggle:hover {
+  opacity: 0.6;
+}
+
 .theme-toggle {
+  grid-column: 3;
+  justify-self: end;
   font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
   color: var(--ink);
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 0.4rem 0.8rem;
+  border: 0;
+  padding: 0.5rem 0.25rem;
   cursor: pointer;
-  transition: border-color var(--speed);
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--speed);
 }
 
-.menu-toggle:hover,
 .theme-toggle:hover {
-  border-color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
-/* Telefonda menü başta gizli, JS ile .open sınıfı eklenince açılacak */
-.main-nav {
-  display: none;
+/* ---------- Hamburger simgesi ---------- */
+.menu-icon {
+  position: relative;
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  background: var(--ink);
+  transition: background var(--speed);
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
   width: 100%;
-  order: 3;
+  height: 2px;
+  background: var(--ink);
+  transition:
+    transform var(--speed),
+    top var(--speed);
+}
+
+.menu-icon::before {
+  top: -7px;
+}
+
+.menu-icon::after {
+  top: 7px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Telefonda soldan açılan menü paneli ---------- */
+.main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 30;
+  width: min(21rem, 88vw);
+  padding: 5.5rem 1.5rem 2rem;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--speed),
+    visibility var(--speed);
 }
 
 .main-nav.open {
-  display: block;
+  transform: none;
+  visibility: visible;
 }
 
-.main-nav ul {
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(10, 14, 30, 0.5);
+}
+
+.nav-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
 }
 
-.main-nav a {
+.nav-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-link,
+.nav-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 0;
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-link.special {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.nav-title::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.has-mega.open .nav-title::after {
+  content: "–";
+}
+
+/* ---------- Halı modelleri alt menüsü ---------- */
+.mega {
+  display: none;
+  padding-bottom: 1rem;
+}
+
+.has-mega.open .mega {
   display: block;
-  padding: 0.6rem 0;
+}
+
+.mega-title {
+  margin: 1rem 0 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mega ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mega a {
+  display: block;
+  padding: 0.4rem 0;
   text-decoration: none;
   border-bottom: 2px solid transparent;
   transition: border-color var(--speed);
 }
 
-.main-nav a:hover {
-  border-color: var(--saffron);
+.mega a:hover {
+  border-color: var(--accent);
 }
 
-.main-nav a[aria-current="page"] {
-  border-color: var(--accent);
+.mega a[aria-current="page"] {
   font-weight: 600;
 }
 
-/* ---------- Masaüstü (960px ve üstü) ---------- */
-@media (min-width: 960px) {
-  .menu-toggle {
-    display: none;
-  }
-
-  .main-nav {
-    display: block;
-    width: auto;
-    order: 0;
-  }
-
-  .main-nav ul {
-    flex-direction: row;
-    gap: 1.5rem;
-  }
-}
-/* ---------- Bölümler ve başlıklar ---------- */
-h1 {
-  font-size: clamp(2rem, 6vw, 3.4rem);
-  margin: 0 0 0.5rem;
-}
-
-h2 {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  margin: 0 0 0.75rem;
-}
-
-h3 {
-  margin: 0 0 0.25rem;
-}
-
-section {
-  margin-top: 2.5rem;
-}
-
-/* ---------- Hero ---------- */
-.hero {
-  padding-top: 3rem;
-  max-width: 40rem;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-
-/* ---------- Kilim bandı (hero altı ve footer üstü) ---------- */
-.hero::after,
-.site-footer::before {
-  content: "";
-  display: block;
-  height: 14px;
-  background-color: var(--accent);
-  background-image:
-    linear-gradient(135deg, var(--saffron) 25%, transparent 25%),
-    linear-gradient(225deg, var(--saffron) 25%, transparent 25%),
-    linear-gradient(315deg, var(--saffron) 25%, transparent 25%),
-    linear-gradient(45deg, var(--saffron) 25%, transparent 25%);
-  background-size: 14px 14px;
-  background-position:
-    -7px 0,
-    -7px 0,
-    0 0,
-    0 0;
-}
-
-.hero::after {
-  margin-top: 2.5rem;
-}
-
-/* ---------- Düğme ---------- */
+/* ---------- Düğmeler ---------- */
 .button {
   display: inline-block;
   font: inherit;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   background: var(--accent);
   color: var(--accent-ink);
   border: 0;
   border-radius: var(--radius);
-  padding: 0.7rem 1.4rem;
-  transition: transform var(--speed);
+  padding: 0.9rem 1.75rem;
+  transition: opacity var(--speed);
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  opacity: 0.85;
 }
 
-/* ---------- Kategori kartları (Grid) ---------- */
-.category-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+.link-button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.category-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--saffron);
+/* ---------- Hero ---------- */
+.hero {
+  max-width: 44rem;
+  padding-top: 4rem;
+}
+
+.hero p {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.page-title {
+  margin-top: 0;
+  padding-top: 3rem;
+}
+
+.page-title p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 40rem;
+}
+
+/* ---------- Fotoğraf alanı (fotoğraf yoksa gri yer tutucu) ---------- */
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--soft);
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
 }
 
-.category-card p {
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media.no-image img {
+  display: none;
+}
+
+.media.no-image::after {
+  content: "Görsel eklenecek";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Mekan kutuları (yatay kaydırma, Flexbox) ---------- */
+.room-scroller {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 0.75rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.room-scroller li {
+  flex: 0 0 10.5rem;
+  scroll-snap-align: start;
+}
+
+.room-tile {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.room-tile span {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.room-tile:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Çipler ---------- */
+.chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color var(--speed);
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- Kesme halı bandı ---------- */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  background: var(--soft);
+  border-radius: var(--radius);
+}
+
+.banner h2 {
+  margin-bottom: 0.25rem;
+}
+
+.banner p {
   margin: 0;
   color: var(--muted);
 }
 
-/* ---------- Ürün kartları (JS bunları dolduracak) ---------- */
+/* ---------- Ürün kartları (Grid) ---------- */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem 1rem;
 }
 
-.product-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color var(--speed);
+.product-card h3 {
+  margin: 0.15rem 0;
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 
-.product-card:hover {
-  border-color: var(--accent);
-}
-
-.product-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem;
-  flex: 1;
+.card-kicker {
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .card-meta {
   margin: 0;
-  color: var(--muted);
   font-size: 0.9rem;
-}
-
-.card-desc {
-  margin: 0;
-  font-size: 0.95rem;
+  color: var(--muted);
 }
 
 .card-price {
-  margin: auto 0 0;
-  font-weight: 600;
+  margin: 0.35rem 0 0;
+  font-weight: 500;
+}
+
+.fav-button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   font-size: 1.1rem;
+  line-height: 1;
+  color: #161616;
+  background: rgba(255, 255, 255, 0.9);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--speed);
+}
+
+.fav-button:hover {
+  transform: scale(1.1);
+}
+
+.fav-button[aria-pressed="true"] {
+  color: #b3261e;
+}
+
+.status {
+  min-height: 1.5rem;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* ---------- Arama, filtre ve form alanları ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filters .field {
+  flex: 1 1 11rem;
+}
+
+.field-check {
+  flex-direction: row;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.75rem;
+  transition: border-color var(--speed);
+}
+
+input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+/* ---------- İletişim ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.contact-info p {
+  margin: 0.3rem 0;
+}
+
+.contact-form-wrap .field {
+  margin-bottom: 1rem;
+}
+
+input.invalid,
+textarea.invalid {
+  border-color: var(--danger);
+}
+
+.error-message {
+  min-height: 1.2rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--danger);
+}
+
+.form-success {
+  color: var(--ok);
+  font-weight: 500;
+}
+
+/* ---------- Rehber sayfası ---------- */
+.prose {
+  max-width: 42rem;
+}
+
+.steps {
+  padding-left: 1.25rem;
+}
+
+.steps li {
+  margin-bottom: 0.9rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* ---------- Alt bilgi ---------- */
 .site-footer {
-  margin-top: 3rem;
-  background: var(--surface);
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
   text-align: center;
   color: var(--muted);
 }
 
 .site-footer p {
   margin: 0;
-  padding: 1.25rem;
+  padding: 1.5rem;
+  font-size: 0.9rem;
 }
 
 /* ---------- Tablet (600px ve üstü) ---------- */
 @media (min-width: 600px) {
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 1.25rem;
+  }
+
+  .room-scroller li {
+    flex-basis: 12.5rem;
   }
 }
 
-/* ---------- Masaüstü kategori düzeni (960px ve üstü) ---------- */
+/* ---------- Masaüstü (960px ve üstü): üstte açılır menü ---------- */
 @media (min-width: 960px) {
-  .category-grid {
+  .product-grid {
     grid-template-columns: repeat(4, 1fr);
   }
-}
-/* ---------- Karanlık mod ---------- */
-[data-theme="dark"] {
-  --bg: #12162a;
-  --surface: #1b2140;
-  --ink: #eceef6;
-  --muted: #a5adc4;
-  --line: #2f3860;
-  --accent: #e3a62a;
-  --accent-ink: #12162a;
+
+  .contact-layout {
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: stretch;
+    gap: 2.5rem;
+    min-height: 4.5rem;
+    padding: 0 2rem;
+  }
+
+  .brand {
+    order: 1;
+    align-self: center;
+    text-align: left;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .theme-toggle {
+    order: 3;
+    align-self: center;
+    margin-left: auto;
+  }
+
+  .main-nav {
+    position: static;
+    order: 2;
+    display: flex;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    border: 0;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+
+  .nav-link,
+  .nav-title {
+    width: auto;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-title::after,
+  .has-mega.open .nav-title::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  /* Halı modelleri: üç sütunlu geniş açılır menü */
+  .mega,
+  .has-mega.open .mega {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 2rem max(2rem, calc((100% - var(--wrap)) / 2));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--speed),
+      visibility var(--speed);
+  }
+
+  .has-mega:hover .mega,
+  .has-mega:focus-within .mega {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mega-title {
+    margin: 0 0 0.6rem;
+  }
 }
 
-body {
-  transition:
-    background var(--speed),
-    color var(--speed);
+/* ---------- Hareketi azalt ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* ===== Logo boyutu ===== */
+.site-header .brand {
+  display: flex;
+  align-items: center;
+}
+.site-header .brand-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* ===== Mekana göre kartları ===== */
+main .room-scroller {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  list-style: none;
+  padding: 0 0 0.75rem;
+}
+main .room-scroller > li {
+  flex: 0 0 220px;
+}
+main .room-tile {
+  display: block;
+  text-decoration: none;
+}
+main .room-tile .media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+main .room-tile .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+main .room-tile span {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* ===== Ürün kartları: düzenli ızgara ===== */
+main .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  overflow: visible;
+}
+main .product-card {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+main .product-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
 }
