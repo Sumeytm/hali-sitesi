@@ -1,69 +1,234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Klasik, modern, kilim ve yolluk halı çeşitleri.">
-  <title>Marka Adı | Halı Koleksiyonu</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mutfak, salon, yatak odası, yolluk, çocuk odası ve ofis için halı çeşitleri."
+    />
+    <title>Halora | Halı Koleksiyonu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Menüyü aç/kapat"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
 
-  <header class="site-header">
-    <a class="brand" href="index.html">Marka Adı</a>
+      <a class="brand" href="index.html">
+        <img
+          src="img/logo.png"
+          alt="Halora Rugs &amp; Home"
+          class="brand-logo"
+        />
+      </a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">Menü</button>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Karanlık modu aç/kapat"
+      >
+        Karanlık
+      </button>
 
-    <nav class="main-nav" id="main-nav" aria-label="Ana menü">
-      <ul>
-        <li><a href="index.html" aria-current="page">Ana sayfa</a></li>
-        <li><a href="koleksiyon.html">Koleksiyon</a></li>
-        <li><a href="iletisim.html">İletişim</a></li>
-      </ul>
-    </nav>
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li class="nav-item mobile-only">
+            <a class="nav-link" href="index.html" aria-current="page"
+              >Ana sayfa</a
+            >
+          </li>
+          <li class="nav-item has-mega">
+            <button type="button" class="nav-title" aria-expanded="false">
+              Halı modelleri
+            </button>
+            <div class="mega">
+              <div class="mega-col">
+                <p class="mega-title">Mekan</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?mekan=mutfak">Mutfak halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=salon">Salon halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=yatak"
+                      >Yatak odası halıları</a
+                    >
+                  </li>
+                  <li><a href="koleksiyon.html?mekan=yolluk">Yolluklar</a></li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=cocuk"
+                      >Çocuk odası halıları</a
+                    >
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=ofis">Ofis halıları</a>
+                  </li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">Ürün türü</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?tur=makine">Makine halısı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=dekoratif">Dekoratif halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=vintage">Vintage halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=dijital-baski"
+                      >Dijital baskı halı</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="koleksiyon.html">Tüm koleksiyon</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="iletisim.html">İletişim</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-    <button class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">Karanlık</button>
-  </header>
+    <main>
+      <section class="hero">
+        <h1>Sade çizgiler, doğru halı</h1>
+        <p>Mekanınıza ve zevkinize uygun halıyı bulun.</p>
+        <a class="button" href="koleksiyon.html">Koleksiyonu gez</a>
+      </section>
 
-  <main>
-    <section class="hero">
-      <h1>Sade çizgiler, doğru halı</h1>
-      <p>Modern evler için seçilmiş halı koleksiyonu.</p>
-      <a class="button" href="koleksiyon.html">Koleksiyonu gez</a>
-    </section>
+      <section class="rooms">
+        <h2>Mekana göre</h2>
+        <ul class="room-scroller">
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=mutfak">
+              <div class="media">
+                <img
+                  src="img/odalar/mutfak.jpg"
+                  alt="Halı serili mutfak"
+                  loading="lazy"
+                />
+              </div>
+              <span>Mutfak halıları</span>
+            </a>
+          </li>
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=salon">
+              <div class="media">
+                <img
+                  src="img/odalar/salon.jpg"
+                  alt="Halı serili salon"
+                  loading="lazy"
+                />
+              </div>
+              <span>Salon halıları</span>
+            </a>
+          </li>
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=yatak">
+              <div class="media">
+                <img
+                  src="img/odalar/yatak.jpg"
+                  alt="Halı serili yatak odası"
+                  loading="lazy"
+                />
+              </div>
+              <span>Yatak odası halıları</span>
+            </a>
+          </li>
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=yolluk">
+              <div class="media">
+                <img
+                  src="img/odalar/yolluk.jpg"
+                  alt="Yolluk halısı serili koridor"
+                  loading="lazy"
+                />
+              </div>
+              <span>Yolluklar</span>
+            </a>
+          </li>
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=cocuk">
+              <div class="media">
+                <img
+                  src="img/odalar/cocuk.jpg"
+                  alt="Halı serili çocuk odası"
+                  loading="lazy"
+                />
+              </div>
+              <span>Çocuk odası halıları</span>
+            </a>
+          </li>
+          <li>
+            <a class="room-tile" href="koleksiyon.html?mekan=ofis">
+              <div class="media">
+                <img
+                  src="img/odalar/ofis.jpg"
+                  alt="Halı serili ofis"
+                  loading="lazy"
+                />
+              </div>
+              <span>Ofis halıları</span>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-    <section class="categories">
-      <h2>Kategoriler</h2>
-      <div class="category-grid">
-        <article class="category-card">
-          <h3>Klasik</h3>
-          <p>Geleneksel desenler, yoğun doku.</p>
-        </article>
-        <article class="category-card">
-          <h3>Modern</h3>
-          <p>Sade, salon için ideal.</p>
-        </article>
-        <article class="category-card">
-          <h3>Kilim</h3>
-          <p>El dokuması geometrik desenler.</p>
-        </article>
-        <article class="category-card">
-          <h3>Yolluk</h3>
-          <p>Koridor ve mutfak için uzun halılar.</p>
-        </article>
-      </div>
-    </section>
+      <section class="featured">
+        <h2>Öne çıkan ürünler</h2>
+        <div id="featured-list" class="product-grid" aria-live="polite"></div>
+      </section>
 
-    <section class="featured">
-      <h2>Öne çıkan ürünler</h2>
-      <div id="featured-list" class="product-grid" aria-live="polite"></div>
-    </section>
-  </main>
+      <section class="groups">
+        <h2>Ürün türüne göre</h2>
+        <ul class="chip-list">
+          <li>
+            <a class="chip" href="koleksiyon.html?tur=makine">Makine halısı</a>
+          </li>
+          <li>
+            <a class="chip" href="koleksiyon.html?tur=dekoratif"
+              >Dekoratif halı</a
+            >
+          </li>
+          <li>
+            <a class="chip" href="koleksiyon.html?tur=vintage">Vintage halı</a>
+          </li>
+          <li>
+            <a class="chip" href="koleksiyon.html?tur=dijital-baski"
+              >Dijital baskı halı</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
-  </footer>
+    <footer class="site-footer">
+      <p>&copy; 2026 Halora Rugs &amp; Home. Tüm hakları saklıdır.</p>
+    </footer>
 
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

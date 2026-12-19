@@ -1,77 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bize ulaşın: halı sorularınız için iletişim formu.">
-  <title>İletişim | Marka Adı</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bize ulaşın: halı soruları ve özel ölçü talepleri için iletişim formu."
+    />
+    <title>İletişim | Marka Adı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Menüyü aç/kapat"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
 
-  <header class="site-header">
-    <a class="brand" href="index.html">Marka Adı</a>
+      <a class="brand" href="index.html">Marka Adı</a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">Menü</button>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Karanlık modu aç/kapat"
+      >
+        Karanlık
+      </button>
 
-    <nav class="main-nav" id="main-nav" aria-label="Ana menü">
-      <ul>
-        <li><a href="index.html">Ana sayfa</a></li>
-        <li><a href="koleksiyon.html">Koleksiyon</a></li>
-        <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
-      </ul>
-    </nav>
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li class="nav-item mobile-only">
+            <a class="nav-link" href="index.html">Ana sayfa</a>
+          </li>
 
-    <button class="theme-toggle" id="theme-toggle" aria-label="Karanlık modu aç/kapat">Karanlık</button>
-  </header>
+          <li class="nav-item has-mega">
+            <button type="button" class="nav-title" aria-expanded="false">
+              Halı modelleri
+            </button>
+            <div class="mega">
+              <div class="mega-col">
+                <p class="mega-title">Ürün grupları</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?grup=makine">Makine halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?grup=el-dokuma">El dokuma halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?grup=dekoratif"
+                      >Dekoratif halılar</a
+                    >
+                  </li>
+                  <li><a href="koleksiyon.html?grup=kilim">Kilim</a></li>
+                  <li>
+                    <a href="koleksiyon.html?grup=eskitme">Eskitme halılar</a>
+                  </li>
+                  <li><a href="koleksiyon.html?grup=pelus">Peluş halı</a></li>
+                  <li><a href="koleksiyon.html?grup=bambu">Bambu halı</a></li>
+                  <li>
+                    <a href="koleksiyon.html?grup=dijital-baski"
+                      >Dijital baskı halı</a
+                    >
+                  </li>
+                  <li><a href="koleksiyon.html?grup=jut">Jüt halı</a></li>
+                  <li>
+                    <a href="koleksiyon.html?grup=proje"
+                      >Halıfleks ve proje halıları</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">Mekan</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?mekan=mutfak">Mutfak halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=salon">Salon halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=yatak"
+                      >Yatak odası halıları</a
+                    >
+                  </li>
+                  <li><a href="koleksiyon.html?mekan=yolluk">Yolluklar</a></li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=cocuk">Çocuk halısı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=oturma"
+                      >Oturma odası halısı</a
+                    >
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=koridor">Koridor halısı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=yazlik">Yazlık halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=ofis">Ofis halıları</a>
+                  </li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">Halı ölçüleri</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?ebat=4m2">4 metrekare halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?ebat=6m2">6 metrekare halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?ebat=yatak-takimi"
+                      >Yatak odası takımı</a
+                    >
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?ebat=ozel">Özel ölçü kesme halı</a>
+                  </li>
+                  <li><a href="rehber.html">Halı ölçüsü nasıl alınır?</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
 
-  <main>
-    <section class="page-title">
-      <h1>İletişim</h1>
-      <p>Bir halı hakkında soru sormak için formu doldurun.</p>
-    </section>
+          <li class="nav-item">
+            <a class="nav-link special" href="koleksiyon.html?ebat=ozel"
+              >Kesme halı - özel ölçü</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="koleksiyon.html">Tüm koleksiyon</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="rehber.html">Ölçü rehberi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="iletisim.html">İletişim</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-    <div class="contact-layout">
-      <section class="contact-info" aria-label="Dükkân bilgileri">
-        <h2>Dükkân bilgileri</h2>
-        <p>Adres: (buraya adres gelecek)</p>
-        <p>Telefon: (buraya telefon gelecek)</p>
-        <p>Çalışma saatleri: (buraya saatler gelecek)</p>
+    <main>
+      <section class="page-title">
+        <h1>İletişim</h1>
+        <p>
+          Bir halı hakkında soru sormak ya da özel ölçü istemek için formu
+          doldurun.
+        </p>
       </section>
 
-      <section class="contact-form-wrap" aria-label="İletişim formu">
-        <h2>Bize yazın</h2>
+      <div class="contact-layout">
+        <section class="contact-info" aria-label="Dükkân bilgileri">
+          <h2>Dükkân bilgileri</h2>
+          <p>Adres: (buraya adres gelecek)</p>
+          <p>Telefon: (buraya telefon gelecek)</p>
+          <p>Çalışma saatleri: (buraya saatler gelecek)</p>
+        </section>
 
-        <form id="contact-form" novalidate>
-          <div class="field">
-            <label for="name">Ad soyad</label>
-            <input type="text" id="name" name="name" required minlength="3" autocomplete="name">
-            <p class="error-message" id="name-error" aria-live="polite"></p>
-          </div>
+        <section class="contact-form-wrap" aria-label="İletişim formu">
+          <h2>Bize yazın</h2>
 
-          <div class="field">
-            <label for="email">E-posta</label>
-            <input type="email" id="email" name="email" required autocomplete="email">
-            <p class="error-message" id="email-error" aria-live="polite"></p>
-          </div>
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Ad soyad</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                minlength="3"
+                autocomplete="name"
+              />
+              <p class="error-message" id="name-error" aria-live="polite"></p>
+            </div>
 
-          <div class="field">
-            <label for="message">Mesajınız</label>
-            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
-            <p class="error-message" id="message-error" aria-live="polite"></p>
-          </div>
+            <div class="field">
+              <label for="email">E-posta</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+              />
+              <p class="error-message" id="email-error" aria-live="polite"></p>
+            </div>
 
-          <button type="submit" class="button">Gönder</button>
-          <p class="form-success" id="form-success" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </div>
-  </main>
+            <div class="field">
+              <label for="message">Mesajınız</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                minlength="10"
+              ></textarea>
+              <p
+                class="error-message"
+                id="message-error"
+                aria-live="polite"
+              ></p>
+            </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
-  </footer>
+            <button type="submit" class="button">Gönder</button>
+            <p
+              class="form-success"
+              id="form-success"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+      </div>
+    </main>
 
-  <script src="js/main.js"></script>
-</body>
+    <footer class="site-footer">
+      <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>
