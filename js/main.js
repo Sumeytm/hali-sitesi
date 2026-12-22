@@ -1,4 +1,9 @@
-"use strict";
+/* Tüm sayfalarda çalışan ortak kod: tema, menü, paneller ve sayfaya özel listeler */
+import { urunleriYukle, fiyatHesapla } from "./veri.js";
+import { kartOlustur } from "./kart.js";
+import { panelleriBaslat } from "./panel.js";
+import "./footer.js";
+import "./gezilen.js";
 
 const kok = document.documentElement;
 const $ = (id) => document.getElementById(id);
@@ -34,7 +39,7 @@ function menuBaslat() {
   const menu = $("main-nav");
   if (dugme && menu) {
     dugme.addEventListener("click", () => {
-      const acik = menu.classList.toggle("acik");
+      const acik = menu.classList.toggle("open");
       dugme.setAttribute("aria-expanded", String(acik));
     });
   }
@@ -42,95 +47,19 @@ function menuBaslat() {
   document.querySelectorAll(".nav-title").forEach((baslik) => {
     baslik.addEventListener("click", () => {
       const kutu = baslik.closest(".has-mega");
-      const acik = kutu.classList.toggle("acik");
+      const acik = kutu.classList.toggle("open");
       baslik.setAttribute("aria-expanded", String(acik));
     });
   });
 }
 
-/* ===== 3. Favoriler (localStorage) ===== */
-let favoriler = [];
-
-function favoriOku() {
-  try {
-    return JSON.parse(localStorage.getItem("favoriler")) || [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function favoriYaz() {
-  try {
-    localStorage.setItem("favoriler", JSON.stringify(favoriler));
-  } catch (e) {}
-}
-
-/* ===== 4. Veri çekme ve kart oluşturma ===== */
-async function urunleriYukle() {
-  const yanit = await fetch("data.json");
-  if (!yanit.ok) throw new Error("Veri alınamadı: " + yanit.status);
-  return yanit.json();
-}
-
-function kartOlustur(urun, degisince) {
-  const kart = document.createElement("article");
-  kart.className = "product-card";
-
-  const resim = document.createElement("img");
-  resim.src = urun.gorsel;
-  resim.alt = urun.alt;
-  resim.loading = "lazy";
-
-  const govde = document.createElement("div");
-  govde.className = "product-body";
-
-  const baslik = document.createElement("h3");
-  baslik.textContent = urun.ad;
-
-  const bilgi = document.createElement("p");
-  bilgi.className = "product-meta";
-  bilgi.textContent = [urun.turAd, urun.mekanAd, urun.boyut]
-    .filter(Boolean)
-    .join(" · ");
-
-  const fiyat = document.createElement("p");
-  fiyat.className = "product-price";
-  fiyat.textContent = urun.fiyat.toLocaleString("tr-TR") + " TL";
-
-  const favori = document.createElement("button");
-  favori.type = "button";
-  favori.className = "fav-button";
-
-  function favoriGuncelle() {
-    const secili = favoriler.includes(urun.id);
-    favori.textContent = secili ? "Favorilerden çıkar" : "Favorilere ekle";
-    favori.setAttribute("aria-pressed", String(secili));
-    kart.classList.toggle("favori", secili);
-  }
-  favoriGuncelle();
-
-  favori.addEventListener("click", () => {
-    if (favoriler.includes(urun.id)) {
-      favoriler = favoriler.filter((id) => id !== urun.id);
-    } else {
-      favoriler.push(urun.id);
-    }
-    favoriYaz();
-    favoriGuncelle();
-    if (degisince) degisince();
-  });
-
-  govde.append(baslik, bilgi, fiyat, favori);
-  kart.append(resim, govde);
-  return kart;
-}
-
-function listele(kutu, liste, degisince) {
+/* ===== 3. Ürün listeleme yardımcısı ===== */
+function urunleriListele(kutu, liste) {
   kutu.replaceChildren();
-  liste.forEach((urun) => kutu.appendChild(kartOlustur(urun, degisince)));
+  liste.forEach((urun) => kutu.appendChild(kartOlustur(urun)));
 }
 
-/* ===== 5. Ana sayfa: öne çıkan ürünler ===== */
+/* ===== 4. Ana sayfa: öne çıkan ürünler ===== */
 async function anaSayfaBaslat() {
   const kutu = $("featured-list");
   if (!kutu) return;
@@ -138,13 +67,33 @@ async function anaSayfaBaslat() {
   kutu.textContent = "Ürünler yükleniyor…";
   try {
     const urunler = await urunleriYukle();
-    listele(kutu, urunler.filter((u) => u.oneCikan).slice(0, 4));
+    urunleriListele(kutu, urunler.filter((u) => u.oneCikan).slice(0, 4));
   } catch (hata) {
     kutu.textContent = "Ürünler yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
   }
 }
 
-/* ===== 6. Koleksiyon: arama, filtre, URL parametreleri ===== */
+/* ===== 5. İndirim sayfası ===== */
+async function indirimBaslat() {
+  const kutu = $("discount-list");
+  if (!kutu) return;
+
+  const durum = $("status-message");
+  durum.textContent = "Ürünler yükleniyor…";
+  try {
+    const urunler = await urunleriYukle();
+    const indirimli = urunler
+      .filter((u) => u.indirim)
+      .sort((a, b) => b.indirim - a.indirim);
+    urunleriListele(kutu, indirimli);
+    durum.textContent = indirimli.length + " üründe indirim var.";
+  } catch (hata) {
+    durum.textContent =
+      "Ürünler yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
+  }
+}
+
+/* ===== 6. Koleksiyon: arama, filtre, sıralama, URL parametreleri ===== */
 async function koleksiyonBaslat() {
   const kutu = $("product-list");
   if (!kutu) return;
@@ -153,12 +102,15 @@ async function koleksiyonBaslat() {
   const arama = $("search-input");
   const mekanSecim = $("room-select");
   const turSecim = $("type-select");
+  const siralama = $("sort-select");
   const favSadece = $("favorites-only");
   const adres = new URLSearchParams(window.location.search);
 
   /* Menüden gelen ?mekan=salon veya ?tur=makine değerlerini seçim kutularına yaz */
   if (adres.get("mekan")) mekanSecim.value = adres.get("mekan");
   if (adres.get("tur")) turSecim.value = adres.get("tur");
+  /* Üstteki arama simgesi koleksiyon.html#search adresine gelir */
+  if (window.location.hash === "#search") arama.focus();
 
   durum.textContent = "Ürünler yükleniyor…";
 
@@ -173,6 +125,7 @@ async function koleksiyonBaslat() {
 
   function filtrele() {
     const aranan = arama.value.trim().toLocaleLowerCase("tr");
+    const favoriIdleri = JSON.parse(localStorage.getItem("favoriler") || "[]");
 
     const sonuc = urunler.filter((u) => {
       const metin = (u.ad + " " + u.turAd + " " + u.mekanAd).toLocaleLowerCase(
@@ -182,11 +135,17 @@ async function koleksiyonBaslat() {
       if (mekanSecim.value !== "hepsi" && u.mekan !== mekanSecim.value)
         return false;
       if (turSecim.value !== "hepsi" && u.tur !== turSecim.value) return false;
-      if (favSadece.checked && !favoriler.includes(u.id)) return false;
+      if (favSadece.checked && !favoriIdleri.includes(u.id)) return false;
       return true;
     });
 
-    listele(kutu, sonuc, filtrele);
+    if (siralama.value === "artan") {
+      sonuc.sort((a, b) => fiyatHesapla(a).yeni - fiyatHesapla(b).yeni);
+    } else if (siralama.value === "azalan") {
+      sonuc.sort((a, b) => fiyatHesapla(b).yeni - fiyatHesapla(a).yeni);
+    }
+
+    urunleriListele(kutu, sonuc);
     durum.textContent = sonuc.length
       ? sonuc.length + " ürün bulundu."
       : "Aramanıza uygun ürün bulunamadı.";
@@ -195,7 +154,12 @@ async function koleksiyonBaslat() {
   arama.addEventListener("input", filtrele);
   mekanSecim.addEventListener("change", filtrele);
   turSecim.addEventListener("change", filtrele);
+  siralama.addEventListener("change", filtrele);
   favSadece.addEventListener("change", filtrele);
+  /* "Sadece favoriler" açıkken favori değişirse liste yenilenir */
+  document.addEventListener("depo-degisti", () => {
+    if (favSadece.checked) filtrele();
+  });
   filtrele();
 }
 
@@ -238,9 +202,10 @@ function formBaslat() {
 }
 
 /* ===== Başlat ===== */
-favoriler = favoriOku();
 temaBaslat();
 menuBaslat();
+panelleriBaslat();
 anaSayfaBaslat();
+indirimBaslat();
 koleksiyonBaslat();
 formBaslat();
