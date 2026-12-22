@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sipariş ve ödeme sayfası (demo)." />
+    <title>Ödeme | Halora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="announcement">
+      Tüm siparişlerde ücretsiz kargo · 14 gün içinde ücretsiz iade
+    </div>
+    <header class="site-header">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Menüyü aç/kapat"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <a class="brand" href="index.html">
+        <img
+          src="img/logo.png"
+          alt="Halora Rugs &amp; Home"
+          class="brand-logo"
+        />
+      </a>
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Karanlık modu aç/kapat"
+      >
+        Karanlık
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li class="nav-item mobile-only">
+            <a class="nav-link" href="index.html">Ana sayfa</a>
+          </li>
+          <li class="nav-item has-mega">
+            <button type="button" class="nav-title" aria-expanded="false">
+              Halı modelleri
+            </button>
+            <div class="mega">
+              <div class="mega-col">
+                <p class="mega-title">Mekan</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?mekan=mutfak">Mutfak halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=salon">Salon halıları</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=yatak"
+                      >Yatak odası halıları</a
+                    >
+                  </li>
+                  <li><a href="koleksiyon.html?mekan=yolluk">Yolluklar</a></li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=cocuk"
+                      >Çocuk odası halıları</a
+                    >
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?mekan=ofis">Ofis halıları</a>
+                  </li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">Ürün türü</p>
+                <ul>
+                  <li>
+                    <a href="koleksiyon.html?tur=makine">Makine halısı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=dekoratif">Dekoratif halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=vintage">Vintage halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=dijital-baski"
+                      >Dijital baskı halı</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-sale" href="indirim.html">İndirim</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="koleksiyon.html">Tüm koleksiyon</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="iletisim.html">İletişim</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-title">
+        <h1>Ödeme</h1>
+        <p>Teslimat ve ödeme bilgilerinizi girerek siparişinizi tamamlayın.</p>
+      </section>
+
+      <div class="checkout">
+        <form id="checkout-form" novalidate>
+          <fieldset>
+            <legend>İletişim bilgileri</legend>
+            <div class="field">
+              <label for="fullname">Ad soyad</label>
+              <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                required
+                minlength="3"
+                autocomplete="name"
+              />
+              <p
+                class="error-message"
+                id="fullname-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="email">E-posta</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+              />
+              <p class="error-message" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Cep telefonu</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="0532 123 45 67"
+              />
+              <p class="error-message" id="phone-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Teslimat adresi</legend>
+            <div class="field">
+              <label for="city">İl</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                required
+                autocomplete="address-level1"
+              />
+              <p class="error-message" id="city-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="district">İlçe</label>
+              <input
+                type="text"
+                id="district"
+                name="district"
+                required
+                autocomplete="address-level2"
+              />
+              <p
+                class="error-message"
+                id="district-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="address">Açık adres</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                required
+                minlength="10"
+                autocomplete="street-address"
+              ></textarea>
+              <p
+                class="error-message"
+                id="address-error"
+                aria-live="polite"
+              ></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ödeme bilgileri (demo)</legend>
+            <div class="field">
+              <label for="cardName">Karttaki isim</label>
+              <input
+                type="text"
+                id="cardName"
+                name="cardName"
+                required
+                autocomplete="cc-name"
+              />
+              <p
+                class="error-message"
+                id="cardName-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="cardNumber">Kart numarası</label>
+              <input
+                type="text"
+                id="cardNumber"
+                name="cardNumber"
+                required
+                inputmode="numeric"
+                autocomplete="cc-number"
+                placeholder="1234 5678 9012 3456"
+                maxlength="23"
+              />
+              <p
+                class="error-message"
+                id="cardNumber-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="cardExpiry">Son kullanma (AA/YY)</label>
+                <input
+                  type="text"
+                  id="cardExpiry"
+                  name="cardExpiry"
+                  required
+                  inputmode="numeric"
+                  autocomplete="cc-exp"
+                  placeholder="AA/YY"
+                  maxlength="5"
+                />
+                <p
+                  class="error-message"
+                  id="cardExpiry-error"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <div class="field">
+                <label for="cardCvv">CVV</label>
+                <input
+                  type="password"
+                  id="cardCvv"
+                  name="cardCvv"
+                  required
+                  inputmode="numeric"
+                  autocomplete="cc-csc"
+                  maxlength="4"
+                />
+                <p
+                  class="error-message"
+                  id="cardCvv-error"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="button">Siparişi tamamla</button>
+          <p
+            class="error-message"
+            id="form-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+
+        <aside
+          id="order-summary"
+          class="order-summary"
+          aria-label="Sipariş özeti"
+        >
+          <h2>Sipariş özeti</h2>
+          <p>Yükleniyor…</p>
+        </aside>
+      </div>
+
+      <section id="order-success" class="order-success" hidden>
+        <h2>Siparişiniz alındı</h2>
+        <p id="order-number"></p>
+        <p id="order-mail"></p>
+        <ul id="order-lines"></ul>
+        <p id="order-total" class="total-final"></p>
+        <p class="demo-note">Bu bir demo siparişidir, ödeme alınmadı.</p>
+        <a class="button" href="koleksiyon.html">Alışverişe devam et</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <ul class="footer-info">
+        <li>Ücretsiz kargo</li>
+        <li>14 gün içinde iade</li>
+        <li>Güvenli Ödeme</li>
+      </ul>
+      <p>&copy; 2026 Halora Rugs &amp; Home. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/odeme.js"></script>
+  </body>
+</html>
