@@ -891,3 +891,1245 @@ main .product-card img {
   object-fit: cover;
   display: block;
 }
+
+/* =====================================================================
+   HALORA v2 EK STİLLER
+   ===================================================================== */
+
+/* ----- 1. Ek renk değişkenleri ----- */
+:root {
+  --h-zemin: #ffffff;
+  --h-yuzey: #f5f5f3;
+  --h-cizgi: #dcdcd8;
+  --h-yazi: #1c1c1c;
+  --h-soluk: #6a6a66;
+  --h-vurgu: #1c1c1c;
+  --h-vurgu-yazi: #ffffff;
+  --h-indirim: #c0152a;
+  --h-hata: #b00020;
+  --h-basari: #1f7a4d;
+}
+
+:root[data-theme="dark"] {
+  --h-zemin: #1f1f1e;
+  --h-yuzey: #2a2a28;
+  --h-cizgi: #3a3a37;
+  --h-yazi: #f0f0ee;
+  --h-soluk: #a3a39e;
+  --h-vurgu: #f0f0ee;
+  --h-vurgu-yazi: #161615;
+  --h-indirim: #ff7482;
+  --h-hata: #ff8a9a;
+  --h-basari: #5fd29a;
+}
+
+/* ----- 2. Duyuru çubuğu (ücretsiz kargo) ----- */
+.announcement {
+  background: var(--h-vurgu);
+  color: var(--h-vurgu-yazi);
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 1rem;
+}
+
+/* ----- 3. Üst simgeler: arama, favori, sepet ----- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.icon-button:hover {
+  background: rgba(128, 128, 128, 0.18);
+  transform: translateY(-1px);
+}
+
+.icon-button:focus-visible,
+.drawer-close:focus-visible,
+.size-option:focus-visible,
+.qty button:focus-visible,
+.link-button:focus-visible,
+.cart-button:focus-visible,
+.fav-button:focus-visible {
+  outline: 2px solid var(--h-yazi);
+  outline-offset: 2px;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--h-indirim);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.badge[hidden] {
+  display: none;
+}
+
+.nav-sale {
+  color: var(--h-indirim) !important;
+  font-weight: 600;
+}
+
+/* ----- 4. Yan paneller (favoriler ve sepet) ----- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+  z-index: 90;
+}
+
+.drawer-overlay.acik {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--h-zemin);
+  color: var(--h-yazi);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0s 0.3s;
+  z-index: 100;
+}
+
+.drawer.acik {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.3s ease;
+}
+
+body.panel-acik {
+  overflow: hidden;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--h-cizgi);
+}
+
+.drawer-head h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.drawer-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.drawer-close:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.drawer-foot {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--h-cizgi);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.drawer-foot:empty {
+  display: none;
+}
+
+.drawer-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding-top: 1rem;
+}
+
+.drawer-item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.9rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--h-cizgi);
+}
+
+.drawer-item img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.drawer-item-body {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.drawer-item-name {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+.drawer-item-name:hover {
+  text-decoration: underline;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  border: 1px solid var(--h-cizgi);
+  border-radius: 8px;
+  padding: 0.1rem 0.3rem;
+}
+
+.qty button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qty button:hover {
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.link-button {
+  width: max-content;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--h-soluk);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--h-yazi);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.total-final {
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--h-cizgi);
+}
+
+/* ----- 5. Fiyat ve indirim ----- */
+.price-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+
+.current-price,
+.new-price {
+  font-weight: 600;
+}
+
+.new-price {
+  color: var(--h-indirim);
+}
+
+.old-price {
+  color: var(--h-soluk);
+  text-decoration: line-through;
+  font-size: 0.92em;
+}
+
+.badge-sale {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: var(--h-indirim);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sale-title h1 {
+  color: var(--h-indirim);
+}
+
+.sale-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--h-indirim);
+  color: #fff;
+}
+
+:root[data-theme="dark"] .sale-banner {
+  color: #1c1c1c;
+}
+
+.sale-banner h2 {
+  color: inherit;
+  margin: 0 0 0.25rem;
+}
+
+.sale-banner .button {
+  background: #fff;
+  color: #1c1c1c;
+  border-color: #fff;
+}
+
+/* ----- 6. Ürün kartları ----- */
+main .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  padding: 1rem;
+  overflow: visible;
+}
+
+main .product-card {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  background: var(--h-zemin);
+  border: 1px solid var(--h-cizgi);
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+main .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+main .product-card.favori {
+  border-color: var(--h-indirim);
+}
+
+main .product-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+main .product-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+main .product-card:hover img {
+  transform: scale(1.04);
+}
+
+main .product-body {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  flex: 1;
+  align-content: start;
+}
+
+main .product-body h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+main .product-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main .product-body h3 a:hover {
+  text-decoration: underline;
+}
+
+.product-meta {
+  color: var(--h-soluk);
+  font-size: 0.88rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.fav-button,
+.cart-button {
+  flex: 1 1 auto;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--h-yazi);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--h-yazi);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.cart-button {
+  background: var(--h-vurgu);
+  color: var(--h-vurgu-yazi);
+}
+
+.fav-button:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.cart-button:hover {
+  opacity: 0.88;
+}
+
+.fav-button[aria-pressed="true"] {
+  border-color: var(--h-indirim);
+  color: var(--h-indirim);
+}
+
+/* ----- 7. Ürün detay sayfası ----- */
+.breadcrumb {
+  padding: 1rem 1rem 0;
+  color: var(--h-soluk);
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: inherit;
+}
+
+.detail {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.detail-media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--h-yuzey);
+}
+
+.detail-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-info {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.detail-info h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.price-large {
+  font-size: 1.6rem;
+}
+
+.size-title {
+  color: var(--h-soluk);
+}
+
+.size-title strong {
+  color: var(--h-yazi);
+}
+
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.size-option {
+  padding: 0.8rem 0.5rem;
+  border: 1px solid var(--h-cizgi);
+  border-radius: 8px;
+  background: var(--h-zemin);
+  color: var(--h-yazi);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.size-option:hover {
+  border-color: var(--h-yazi);
+}
+
+.size-option[aria-pressed="true"] {
+  background: var(--h-vurgu);
+  border-color: var(--h-vurgu);
+  color: var(--h-vurgu-yazi);
+}
+
+.button-outline,
+a.button.button-outline {
+  background: transparent;
+  color: var(--h-yazi);
+  border: 1px solid var(--h-yazi);
+  text-align: center;
+}
+
+.detail-info .fav-button {
+  flex: none;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.ship-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid var(--h-cizgi);
+  border-radius: 10px;
+  color: var(--h-soluk);
+}
+
+.ship-list li::before {
+  content: "✓";
+  margin-right: 0.5rem;
+  color: var(--h-basari);
+  font-weight: 600;
+}
+
+.related {
+  max-width: 1200px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+/* ----- 8. Koleksiyon filtreleri ve genel form alanları ----- */
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.filters .field {
+  margin-bottom: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 0.65rem;
+  font: inherit;
+  color: var(--h-yazi);
+  background: var(--h-zemin);
+  border: 1px solid var(--h-cizgi);
+  border-radius: 8px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--h-yazi);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.25);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--h-hata);
+}
+
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.error-message {
+  min-height: 1.2em;
+  color: var(--h-hata);
+  font-size: 0.88rem;
+}
+
+.form-success {
+  margin-top: 0.75rem;
+  color: var(--h-basari);
+  font-weight: 500;
+}
+
+.status {
+  padding: 0 1rem;
+  color: var(--h-soluk);
+}
+
+/* ----- 9. Ödeme sayfası ----- */
+.demo-note {
+  margin: 0 1rem 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--h-indirim);
+  border-radius: 0 8px 8px 0;
+  background: var(--h-yuzey);
+  font-size: 0.92rem;
+}
+
+.checkout {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.checkout form[hidden],
+.order-success[hidden],
+.order-summary[hidden] {
+  display: none;
+}
+
+.checkout fieldset {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--h-cizgi);
+  border-radius: 10px;
+}
+
+.checkout legend {
+  padding: 0 0.4rem;
+  font-weight: 500;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.order-summary {
+  align-self: start;
+  padding: 1.25rem;
+  border: 1px solid var(--h-cizgi);
+  border-radius: 12px;
+  background: var(--h-yuzey);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.summary-list {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.summary-list li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.summary-list img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.summary-list div {
+  display: grid;
+  min-width: 0;
+}
+
+.summary-list span {
+  color: var(--h-soluk);
+  font-size: 0.85rem;
+}
+
+.summary-list .summary-price {
+  color: var(--h-yazi);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.order-success {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  max-width: 640px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border: 1px solid var(--h-basari);
+  border-radius: 12px;
+}
+
+.order-success h2 {
+  color: var(--h-basari);
+}
+
+.order-success ul {
+  padding-left: 1.2rem;
+}
+
+/* ----- 10. Bildirim kutusu (toast) ----- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 20px);
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--h-vurgu);
+  color: var(--h-vurgu-yazi);
+  font-size: 0.92rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  z-index: 120;
+}
+
+.toast.gorunur {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----- 11. Alt bilgi ----- */
+.footer-info {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ----- 12. Duyarlı düzen: tablet ve masaüstü ----- */
+@media (min-width: 768px) {
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .size-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .checkout {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .order-summary {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .filters {
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== HALORA v2: eski style.css ile uyum düzeltmeleri ===== */
+
+/* Favori düğmesi: eski kuralda kartın köşesine sabitlenmişti, artık kart altında normal düğme */
+main .fav-button,
+.detail-info .fav-button {
+  position: static;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  line-height: normal;
+  color: var(--h-yazi);
+  background: transparent;
+}
+
+main .fav-button:hover {
+  transform: none;
+  background: rgba(128, 128, 128, 0.18);
+}
+
+main .fav-button[aria-pressed="true"] {
+  color: var(--h-indirim);
+}
+
+/* Telefon: menü | logo | simgeler | tema */
+.site-header {
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.25rem;
+}
+
+.site-header .brand {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.header-actions {
+  grid-column: 3;
+  margin-left: 0;
+}
+
+.theme-toggle {
+  grid-column: 4;
+}
+
+/* Masaüstü: logo | menü | (boşluk) simgeler | tema */
+@media (min-width: 960px) {
+  .header-actions {
+    order: 3;
+    margin-left: auto;
+    align-self: center;
+  }
+
+  .theme-toggle {
+    order: 4;
+    margin-left: 0;
+  }
+}
+
+/* =====================================================================
+   HALORA v3: indirim etiketi, yan panel düzeni, yeni alt bilgi
+   ===================================================================== */
+
+/* ----- İndirim etiketi: kartın sol üstünde kırmızı şerit ----- */
+.badge-sale {
+  top: 0.75rem;
+  left: 0;
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  border-radius: 0 4px 4px 0;
+  background: #d0021b;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+:root[data-theme="dark"] .badge-sale {
+  background: #e0324a;
+}
+
+/* ----- Yan paneller: düzenli satırlar ----- */
+.drawer {
+  width: min(400px, 92vw);
+}
+
+.drawer-item {
+  grid-template-columns: 72px 1fr;
+  align-items: start;
+}
+
+.drawer-item img {
+  width: 72px;
+  height: 72px;
+  max-width: 100%;
+}
+
+.drawer-empty {
+  justify-items: center;
+  text-align: center;
+  padding-top: 25vh;
+}
+
+.drawer-empty p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* ----- Alt bilgi ----- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-footer {
+  background: var(--soft);
+  text-align: left;
+}
+
+.site-footer > p,
+.site-footer .footer-info {
+  text-align: center;
+  justify-content: center;
+}
+
+.footer-top {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+}
+
+.footer-top p {
+  padding: 0;
+}
+
+.footer-top h2,
+.footer-top h3 {
+  color: var(--ink);
+}
+
+.footer-news h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.news-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s;
+}
+
+.news-form:focus-within {
+  border-color: var(--ink);
+}
+
+.news-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.news-form input:focus {
+  outline: none;
+}
+
+.news-submit {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.news-submit:hover {
+  opacity: 0.7;
+}
+
+.footer-top .news-message {
+  min-height: 1.4rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ok);
+}
+
+.news-message.hata {
+  color: var(--danger);
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.footer-col h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.footer-col a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-top .footer-contact {
+  display: grid;
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.footer-contact strong {
+  color: var(--ink);
+}
+
+.footer-social {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  padding: 0.3rem;
+  color: var(--ink);
+  transition: opacity 0.2s;
+}
+
+.footer-social a:hover {
+  opacity: 0.6;
+}
+
+/* ----- Bilgi sayfası ----- */
+.info-section {
+  max-width: 42rem;
+}
+
+/* =====================================================================
+   HALORA v4: ürün açıklaması, bakım önerileri, son gezilenler
+   ===================================================================== */
+.detail-text {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--h-cizgi);
+}
+
+.detail-text h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.detail-text p,
+.detail-text li {
+  color: var(--h-soluk);
+}
+
+.detail-text ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.recent-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .detail-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* =====================================================================
+   HALORA v5: karanlık mod (siyah ve gri)
+   ===================================================================== */
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --soft: #1c1c1c;
+  --line: #2e2e2e;
+  --ink: #f2f2f2;
+  --muted: #a0a0a0;
+  --accent: #f2f2f2;
+  --accent-ink: #121212;
+  --h-zemin: #1c1c1c;
+  --h-yuzey: #242424;
+  --h-cizgi: #2e2e2e;
+  --h-vurgu: #f2f2f2;
+  --h-vurgu-yazi: #121212;
+}
+
+/* Logo koyu renkli olduğu için karanlık modda açık renkli bir zemin üstünde durur */
+:root[data-theme="dark"] .site-header .brand-logo {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1efe9;
+}
+
+/* Duyuru şeridi */
+:root[data-theme="dark"] .announcement {
+  background: #242424;
+  color: #dcdcdc;
+  border-bottom: 1px solid #2e2e2e;
+}
+
+/* Kartlar ve paneller */
+:root[data-theme="dark"] main .product-card,
+:root[data-theme="dark"] .drawer,
+:root[data-theme="dark"] .size-option,
+:root[data-theme="dark"] .news-form {
+  background: #1c1c1c;
+}
+
+:root[data-theme="dark"] main .product-card {
+  border-color: #2e2e2e;
+}
+
+/* İndirim bandı karanlık modda koyu kırmızı olur */
+:root[data-theme="dark"] .sale-banner {
+  background: #7a1a28;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .sale-banner .button {
+  background: #ffffff;
+  color: #121212;
+}
+
+/* Logo ile menü arasına boşluk */
+.site-header .brand {
+  margin-right: 1rem;
+}

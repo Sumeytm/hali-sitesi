@@ -5,18 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Bize ulaşın: halı soruları ve özel ölçü talepleri için iletişim formu."
+      content="Bize ulaşın: halı sorularınız için iletişim formu."
     />
-    <title>İletişim | Marka Adı</title>
+    <title>İletişim | Halora</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <div class="announcement">
+      Tüm siparişlerde ücretsiz kargo · 14 gün içinde ücretsiz iade
+    </div>
     <header class="site-header">
       <button
         class="menu-toggle"
@@ -28,7 +32,13 @@
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
 
-      <a class="brand" href="index.html">Marka Adı</a>
+      <a class="brand" href="index.html">
+        <img
+          src="img/logo.png"
+          alt="Halora Rugs &amp; Home"
+          class="brand-logo"
+        />
+      </a>
 
       <button
         class="theme-toggle"
@@ -43,45 +53,11 @@
           <li class="nav-item mobile-only">
             <a class="nav-link" href="index.html">Ana sayfa</a>
           </li>
-
           <li class="nav-item has-mega">
             <button type="button" class="nav-title" aria-expanded="false">
               Halı modelleri
             </button>
             <div class="mega">
-              <div class="mega-col">
-                <p class="mega-title">Ürün grupları</p>
-                <ul>
-                  <li>
-                    <a href="koleksiyon.html?grup=makine">Makine halıları</a>
-                  </li>
-                  <li>
-                    <a href="koleksiyon.html?grup=el-dokuma">El dokuma halı</a>
-                  </li>
-                  <li>
-                    <a href="koleksiyon.html?grup=dekoratif"
-                      >Dekoratif halılar</a
-                    >
-                  </li>
-                  <li><a href="koleksiyon.html?grup=kilim">Kilim</a></li>
-                  <li>
-                    <a href="koleksiyon.html?grup=eskitme">Eskitme halılar</a>
-                  </li>
-                  <li><a href="koleksiyon.html?grup=pelus">Peluş halı</a></li>
-                  <li><a href="koleksiyon.html?grup=bambu">Bambu halı</a></li>
-                  <li>
-                    <a href="koleksiyon.html?grup=dijital-baski"
-                      >Dijital baskı halı</a
-                    >
-                  </li>
-                  <li><a href="koleksiyon.html?grup=jut">Jüt halı</a></li>
-                  <li>
-                    <a href="koleksiyon.html?grup=proje"
-                      >Halıfleks ve proje halıları</a
-                    >
-                  </li>
-                </ul>
-              </div>
               <div class="mega-col">
                 <p class="mega-title">Mekan</p>
                 <ul>
@@ -98,18 +74,9 @@
                   </li>
                   <li><a href="koleksiyon.html?mekan=yolluk">Yolluklar</a></li>
                   <li>
-                    <a href="koleksiyon.html?mekan=cocuk">Çocuk halısı</a>
-                  </li>
-                  <li>
-                    <a href="koleksiyon.html?mekan=oturma"
-                      >Oturma odası halısı</a
+                    <a href="koleksiyon.html?mekan=cocuk"
+                      >Çocuk odası halıları</a
                     >
-                  </li>
-                  <li>
-                    <a href="koleksiyon.html?mekan=koridor">Koridor halısı</a>
-                  </li>
-                  <li>
-                    <a href="koleksiyon.html?mekan=yazlik">Yazlık halı</a>
                   </li>
                   <li>
                     <a href="koleksiyon.html?mekan=ofis">Ofis halıları</a>
@@ -117,41 +84,36 @@
                 </ul>
               </div>
               <div class="mega-col">
-                <p class="mega-title">Halı ölçüleri</p>
+                <p class="mega-title">Ürün türü</p>
                 <ul>
                   <li>
-                    <a href="koleksiyon.html?ebat=4m2">4 metrekare halı</a>
+                    <a href="koleksiyon.html?tur=makine">Makine halısı</a>
                   </li>
                   <li>
-                    <a href="koleksiyon.html?ebat=6m2">6 metrekare halı</a>
+                    <a href="koleksiyon.html?tur=dekoratif">Dekoratif halı</a>
                   </li>
                   <li>
-                    <a href="koleksiyon.html?ebat=yatak-takimi"
-                      >Yatak odası takımı</a
+                    <a href="koleksiyon.html?tur=vintage">Vintage halı</a>
+                  </li>
+                  <li>
+                    <a href="koleksiyon.html?tur=dijital-baski"
+                      >Dijital baskı halı</a
                     >
                   </li>
-                  <li>
-                    <a href="koleksiyon.html?ebat=ozel">Özel ölçü kesme halı</a>
-                  </li>
-                  <li><a href="rehber.html">Halı ölçüsü nasıl alınır?</a></li>
                 </ul>
               </div>
             </div>
           </li>
-
           <li class="nav-item">
-            <a class="nav-link special" href="koleksiyon.html?ebat=ozel"
-              >Kesme halı - özel ölçü</a
-            >
+            <a class="nav-link nav-sale" href="indirim.html">İndirim</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="koleksiyon.html">Tüm koleksiyon</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="rehber.html">Ölçü rehberi</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="iletisim.html">İletişim</a>
+            <a class="nav-link" href="iletisim.html" aria-current="page"
+              >İletişim</a
+            >
           </li>
         </ul>
       </nav>
@@ -160,10 +122,7 @@
     <main>
       <section class="page-title">
         <h1>İletişim</h1>
-        <p>
-          Bir halı hakkında soru sormak ya da özel ölçü istemek için formu
-          doldurun.
-        </p>
+        <p>Bir halı hakkında soru sormak için formu doldurun.</p>
       </section>
 
       <div class="contact-layout">
@@ -172,11 +131,11 @@
           <p>Adres: (buraya adres gelecek)</p>
           <p>Telefon: (buraya telefon gelecek)</p>
           <p>Çalışma saatleri: (buraya saatler gelecek)</p>
+          <p>Kargo: Tüm siparişlerde ücretsiz, 2-4 iş gününde teslim.</p>
         </section>
 
         <section class="contact-form-wrap" aria-label="İletişim formu">
           <h2>Bize yazın</h2>
-
           <form id="contact-form" novalidate>
             <div class="field">
               <label for="name">Ad soyad</label>
@@ -190,7 +149,6 @@
               />
               <p class="error-message" id="name-error" aria-live="polite"></p>
             </div>
-
             <div class="field">
               <label for="email">E-posta</label>
               <input
@@ -202,7 +160,6 @@
               />
               <p class="error-message" id="email-error" aria-live="polite"></p>
             </div>
-
             <div class="field">
               <label for="message">Mesajınız</label>
               <textarea
@@ -218,7 +175,6 @@
                 aria-live="polite"
               ></p>
             </div>
-
             <button type="submit" class="button">Gönder</button>
             <p
               class="form-success"
@@ -232,9 +188,14 @@
     </main>
 
     <footer class="site-footer">
-      <p>&copy; 2026 Marka Adı. Tüm hakları saklıdır.</p>
+      <ul class="footer-info">
+        <li>Ücretsiz kargo</li>
+        <li>14 gün içinde iade</li>
+        <li>Güvenli Ödeme</li>
+      </ul>
+      <p>&copy; 2026 Halora Rugs &amp; Home. Tüm hakları saklıdır.</p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>

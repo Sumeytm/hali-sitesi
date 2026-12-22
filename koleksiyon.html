@@ -14,9 +14,13 @@
       href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <div class="announcement">
+      Tüm siparişlerde ücretsiz kargo · 14 gün içinde ücretsiz iade
+    </div>
     <header class="site-header">
       <button
         class="menu-toggle"
@@ -101,6 +105,9 @@
             </div>
           </li>
           <li class="nav-item">
+            <a class="nav-link nav-sale" href="indirim.html">İndirim</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="koleksiyon.html" aria-current="page"
               >Tüm koleksiyon</a
             >
@@ -152,6 +159,14 @@
             <option value="dijital-baski">Dijital baskı halı</option>
           </select>
         </div>
+        <div class="field">
+          <label for="sort-select">Sıralama</label>
+          <select id="sort-select">
+            <option value="varsayilan">Varsayılan</option>
+            <option value="artan">Fiyat: düşükten yükseğe</option>
+            <option value="azalan">Fiyat: yüksekten düşüğe</option>
+          </select>
+        </div>
         <div class="field field-check">
           <input type="checkbox" id="favorites-only" />
           <label for="favorites-only">Sadece favoriler</label>
@@ -170,9 +185,14 @@
     </main>
 
     <footer class="site-footer">
+      <ul class="footer-info">
+        <li>Ücretsiz kargo</li>
+        <li>14 gün içinde iade</li>
+        <li>Güvenli Ödeme</li>
+      </ul>
       <p>&copy; 2026 Halora Rugs &amp; Home. Tüm hakları saklıdır.</p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
