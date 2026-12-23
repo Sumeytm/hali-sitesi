@@ -26,34 +26,32 @@ Tüm sayfalarda ortak üst menü, sağ üstte arama, favoriler ve sepet simgeler
 
 ## Gereksinimlerin karşılandığı yerler
 
-Satır numaraları yaklaşıktır.
-
-| Gereksinim                                            | Dosya ve yer                                                                                       |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| En az 3 sayfa, ortak menü                             | 7 HTML dosyası, her birinde `<header>` ve `<nav>`                                                  |
-| Semantik etiketler                                    | `index.html`: `header`, `nav`, `main`, `section`, `footer` (15-130. satırlar)                      |
-| `meta viewport`                                       | Her HTML dosyasının 5. satırı                                                                      |
-| Doğrulama öznitelikli form                            | `iletisim.html` 89-99, `odeme.html` 86-130 (`required`, `minlength`, `type="email"`, `type="tel"`) |
-| Görsellerde `alt` metni                               | `index.html` 21, 81-111 ve tüm ürün görselleri (`data.json` içindeki `alt` alanı)                  |
-| Tek harici CSS                                        | `css/style.css`                                                                                    |
-| Flexbox                                               | `css/style.css` 249 (menü), 413 (mekan kutuları)                                                   |
-| Grid                                                  | `css/style.css` 106 (header), 493 (ürün ızgarası)                                                  |
-| En az 2 media query                                   | `css/style.css` 700 (600px), 712 (960px), 1703 (768px), 1727 (1100px)                              |
-| Mobil açılır menü                                     | `js/main.js` `menuBaslat` (35-50), `css/style.css` 225 (`.main-nav.open`)                          |
-| `:root` CSS değişkenleri                              | `css/style.css` 2 ve 903                                                                           |
-| `transition`                                          | `css/style.css` 46, 134 ve kartlar, paneller                                                       |
-| `:hover` ve `:focus`                                  | `css/style.css` 137, 157 (`:hover`), 83 ve 968 (`:focus-visible`)                                  |
-| Harici JS, satır içi `onclick` yok                    | `js/` klasörü, HTML dosyalarında yalnızca `<script type="module">`                                 |
-| En az 3 farklı `addEventListener` olayı               | `click`, `input`, `change`, `submit`, `keydown`: `js/main.js` 25-180, `js/panel.js` 335-349        |
-| `createElement` ile JSON'dan listeleme                | `js/kart.js` `kartOlustur` (47. satırdan itibaren)                                                 |
-| Arama ve filtre                                       | `js/main.js` `koleksiyonBaslat` (92-150)                                                           |
-| `classList`                                           | `js/main.js` 38, 46, `js/kart.js` 36                                                               |
-| `fetch` + `async/await` ile `data.json`               | `js/veri.js` 16, `js/main.js` 59-120                                                               |
-| Yükleniyor ve hata durumları                          | `js/main.js` 63-68, 78-87, 110-116                                                                 |
-| `localStorage`                                        | `js/veri.js` (favoriler, sepet), `js/main.js` (tema), `js/gezilen.js` (son gezilenler)             |
-| JS form doğrulaması, `preventDefault`, satır içi hata | `js/main.js` `formBaslat` (160-190), `js/odeme.js` (175-200)                                       |
-| `innerHTML` yerine `textContent`                      | Tüm JS dosyalarında; hiçbir yerde `innerHTML` kullanılmadı                                         |
-| API anahtarı yok                                      | Dış servis kullanılmadı, veri `data.json` dosyasından gelir                                        |
+| Gereksinim                                            | Dosya ve yer                                                                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| En az 3 sayfa, ortak menü                             | 7 HTML dosyası, her birinde `<header>` ve `<nav>`                                                     |
+| Semantik etiketler                                    | `index.html`: `header` (24), `nav` (51), `main` (122), `footer` (243)                                 |
+| `meta viewport`                                       | Her HTML dosyasının 5. satırı                                                                         |
+| Doğrulama öznitelikli form                            | `iletisim.html` 139-185, `odeme.html` 124-295 (`required`, `minlength`, `type="email"`, `type="tel"`) |
+| Görsellerde `alt` metni                               | `index.html` 38, 137-197 ve tüm ürün görselleri (`data.json` içindeki `alt` alanı)                    |
+| Tek harici CSS                                        | `css/style.css`                                                                                       |
+| Flexbox                                               | `css/style.css` 249 (menü), 413 (mekan kutuları)                                                      |
+| Grid                                                  | `css/style.css` 106 (header), 493 (ürün ızgarası)                                                     |
+| En az 2 media query                                   | `css/style.css` 700 (600px), 712 (960px), 1718 (768px), 1742 (1100px)                                 |
+| Mobil açılır menü                                     | `js/main.js` `menuBaslat` (37-53), `css/style.css` 225 (`.main-nav.open`)                             |
+| `:root` CSS değişkenleri                              | `css/style.css` 2 ve 900                                                                              |
+| `transition`                                          | `css/style.css` 46, 134 ve kartlar, paneller                                                          |
+| `:hover` ve `:focus`                                  | `css/style.css` 137, 157 (`:hover`), 83 ve 967 (`:focus-visible`)                                     |
+| Harici JS, satır içi `onclick` yok                    | `js/` klasörü, HTML dosyalarında yalnızca `<script type="module">`                                    |
+| En az 3 farklı `addEventListener` olayı               | `click`, `input`, `change`, `submit`, `keydown`: `js/main.js` 27-194, `js/panel.js` 212-373           |
+| `createElement` ile JSON'dan listeleme                | `js/kart.js` `kartOlustur` (50. satırdan itibaren)                                                    |
+| Arama ve filtre                                       | `js/main.js` `koleksiyonBaslat` (97-165, `filtrele` 126)                                              |
+| `classList`                                           | `js/main.js` 42, 50, `js/kart.js` 42                                                                  |
+| `fetch` + `async/await` ile `data.json`               | `js/veri.js` 16, `js/main.js` 63-69 (`async` ve `await`)                                              |
+| Yükleniyor ve hata durumları                          | `js/main.js` 67-72, 82-92, 115-122                                                                    |
+| `localStorage`                                        | `js/veri.js` 49-58 (favoriler, sepet), `js/main.js` 21-31 (tema), `js/gezilen.js` 11-22               |
+| JS form doğrulaması, `preventDefault`, satır içi hata | `js/main.js` `formBaslat` (167-202, `preventDefault` 195), `js/odeme.js` 63, 219-220                  |
+| `innerHTML` yerine `textContent`                      | Tüm JS dosyalarında; hiçbir yerde `innerHTML` kullanılmadı                                            |
+| API anahtarı yok                                      | Dış servis kullanılmadı, veri `data.json` dosyasından gelir                                           |
 
 ## Kullanılan API
 
@@ -94,7 +92,7 @@ Harici API yok. Ürün verisi projedeki `data.json` dosyasından `fetch` ile oku
 
 ## Yapay zekâ kullanım beyanı
 
-Projenin HTML, CSS ve JavaScript kodları yapay zekâ aracı Claude ile birlikte, benim yönlendirmelerimle hazırlandı. Logo görseli de yapay zekâ aracıyla üretildi.
+Projenin HTML, CSS ve JavaScript kodları ile bu README dosyası, yapay zekâ aracı Claude ile birlikte, benim yönlendirmelerimle hazırlandı. Logo görseli de yapay zekâ aracıyla üretildi.
 
 Projenin yönünü ve kararlarını ben verdim: sitenin konusu, tasarım tarzı, marka adı, kategoriler, sepet, favoriler, indirim sayfası, ebata göre fiyat ve ödeme sayfası gibi özellikler, logonun fikri, görsellerin bulunması ve seçilmesi, tasarım ve renk tercihleri bana aittir. Kodları dosyalara kendim yerleştirdim, tarayıcıda test ettim, düzeltilecek yerleri belirleyip düzelttirdim. Git ve GitHub işlemlerini (commit, push, GitHub Pages) kendim yaptım.
 
