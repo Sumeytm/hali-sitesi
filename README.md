@@ -70,12 +70,12 @@ Harici API yok. Ürün verisi projedeki `data.json` dosyasından `fetch` ile oku
 
 ## Ekran görüntüleri
 
-| Masaüstü                                | Mobil                                            |
-| --------------------------------------- | ------------------------------------------------ |
-| ![Ana sayfa](img/ekran/anasayfa.png)    | ![Mobil ana sayfa](img/ekran/mobil-anasayfa.png) |
-| ![Koleksiyon](img/ekran/koleksiyon.png) | ![Mobil menü](img/ekran/mobil-menu.png)          |
-| ![Ürün detay](img/ekran/urun.png)       | ![Mobil ürün](img/ekran/mobil-urun.png)          |
-| ![Ödeme](img/ekran/odeme.png)           | ![Karanlık mod](img/ekran/karanlik.png)          |
+| Masaüstü                                | Mobil                                             |
+| --------------------------------------- | ------------------------------------------------- |
+| ![Ana sayfa](img/ekran/anasayfa.png)    | ![Mobil ana sayfa](img/ekran/mobil-anasayfa.jpeg) |
+| ![Koleksiyon](img/ekran/koleksiyon.png) | ![Mobil menü](img/ekran/mobil-menu.jpeg)          |
+| ![Ürün detay](img/ekran/urun.png)       | ![Mobil ürün](img/ekran/mobil-urun.jpeg)          |
+| ![Ödeme](img/ekran/odeme.png)           | ![Karanlık mod](img/ekran/karanlik.png)           |
 
 ## Önemli notlar
 
