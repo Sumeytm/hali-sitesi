@@ -92,9 +92,28 @@ Harici API yok. Ürün verisi projedeki `data.json` dosyasından `fetch` ile oku
 
 ## Yapay zekâ kullanım beyanı
 
-Projenin HTML, CSS ve JavaScript kodları ile bu README dosyası, yapay zekâ aracı Claude ile birlikte, benim yönlendirmelerimle hazırlandı. Logo görseli de yapay zekâ aracıyla üretildi.
+Bu projede yapay zekâ aracı Claude kullandım. Aşağıda nerede ve nasıl kullanıldığını açıkça yazıyorum.
 
-Projenin yönünü ve kararlarını ben verdim: sitenin konusu, tasarım tarzı, marka adı, kategoriler, sepet, favoriler, indirim sayfası, ebata göre fiyat ve ödeme sayfası gibi özellikler, logonun fikri, görsellerin bulunması ve seçilmesi, tasarım ve renk tercihleri bana aittir. Kodları dosyalara kendim yerleştirdim, tarayıcıda test ettim, düzeltilecek yerleri belirleyip düzelttirdim. Git ve GitHub işlemlerini (commit, push, GitHub Pages) kendim yaptım.
+### Yapay zekânın yaptığı işler
+
+- Sitenin HTML, CSS ve JavaScript kodlarını yazdı (7 sayfa, `css/style.css`, `js/` klasöründeki dosyalar). Kodları bana sohbet içinde verdi, ben kendim dosyalara yapıştırdım.
+- Ürün verisi dosyasını (`data.json`) ve indirim oranlarını, ebat fiyat hesabını hazırladı.
+- Sepet, favoriler, ürün detay, indirim ve demo ödeme sayfalarının mantığını kodladı.
+- Karanlık mod için üç renk seçeneğinin görsel örneklerini hazırladı.
+- Hata aldığımda nedenini bulup düzeltilmiş kodu verdi (örneğin arama ve filtrenin çalışmaması, görsellerin görünmemesi, menünün açılmaması).
+- Git ve GitHub kullanımında komutları adım adım anlattı.
+- Bu README dosyasının taslağını yazdı.
+- Logo görselini ben tasarım yönünü belirleyerek yapay zekâ aracıyla ürettirdim.
+
+### Benim yaptığım işler ve verdiğim kararlar
+
+- Projenin konusunu (halı mağazası), marka adını (Halora Rugs & Home), sitenin tasarım tarzını, kategorileri (mutfak, salon, yatak odası, yolluk, çocuk odası, ofis) ve ürün türlerini ben belirledim.
+- İstenecek özellikleri ben söyledim: ürün arama ve filtreleme, fiyat bilgisi, favori ve sepet simgeleri, ebata göre değişen fiyat, kırmızı etiketli indirim sayfası, ücretsiz kargo bilgisi, gerçek bir ödeme sayfası görünümü, alt bilgi bölümü, son gezilen ürünler, favicon, karanlık mod.
+- Ürün görsellerini (Apex Halı sitesinden), mekan fotoğraflarını ve logonun fikrini ben buldum ve seçtim.
+- Tasarım kararlarını ben verdim: renkleri, düzeni, boyutları, karanlık mod için siyah-gri seçeneğini.
+- Sitenin her aşamasını tarayıcıda kendim test ettim. Görünen hataları ve beğenmediğim yerleri (örneğin büyük logo, orantısız ürün kartları, çalışmayan arama, karanlık moddaki renkler) ekran görüntüleriyle bildirip düzelttirdim.
+- Kodları dosyalara kendim yerleştirdim, GitHub deposunu kendim oluşturdum; commit, push ve GitHub Pages ile yayınlama işlemlerini kendim yaptım.
+- Ekran görüntülerini kendim aldım ve teslim dosyasını kendim hazırladım.
 
 ## Geliştirme
 
